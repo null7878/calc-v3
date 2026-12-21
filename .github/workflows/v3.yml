@@ -11,5 +11,14 @@ jobs:
         with: {gradle-version: '8.7'}
       - run: |
           unzip -oq v4-正式包-1.zip -x '.github/*'
-          sed -i 's|public static int font(){ return FONTS\[FCOLOR%6\]; }|public static boolean AUTO=true; public static int font(){ return AUTO?Color.HSVToColor(new float[]{(System.currentTimeMillis()/90)%360,0.72f,0.92f}):FONTS[FCOLOR%6]; }|' v3/app/src/main/java/com/mio/calc/U.java
-          sed -i 's|paint((ViewGroup)r);|paint((ViewGroup)r); final View rr=r; new android.os.Handler().postDelayed(new Runnable(){public void run(){ ViewGroup g=(ViewGroup)rr; for(int i=0;i<g.getChildCount();i++){ View v=g.getChildAt(i); if(v instanceof TextView) ((TextView)v).setTextColor(font()); } new android.os.Handler().postDelayed(this,260);
+          cd v3/app/src/main/java/com/mio/calc
+          sed -i 's|return FONTS|return AUTO?autoC():FONTS|' U.java
+          sed -i 's|setTextColor(fg())|setTextColor(font())|' U.java
+          sed -i 's|v.getTag()==null|true|' U.java
+          sed -i '/int font()/i\public static boolean AUTO=true;' U.java
+          sed -i '/int font()/i\public static int autoC(){' U.java
+          sed -i '/int font()/i\long x=System.currentTimeMillis()/90;' U.java
+          sed -i '/int font()/i\return Color.HSVToColor(new float[]{' U.java
+          sed -i '/int font()/i\x%360,0.72f,0.92f});' U.java
+          sed -i '/int font()/i\}' U.java
+   
