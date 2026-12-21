@@ -10,7 +10,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: '8.7'}
       - run: |
-          unzip -oq 新仓库用-重开包.zip -x '.github/*'
+          unzip -oq v4-正式包.zip -x '.github/*'
           cd v3
           sh gen-keystore.sh
           gradle assembleDebug --no-daemon
