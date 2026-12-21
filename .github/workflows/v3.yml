@@ -10,15 +10,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: '8.7'}
       - run: |
-          unzip -oq v4-正式包-1.zip -x '.github/*'
-          cd v3/app/src/main/java/com/mio/calc
-          sed -i 's|return FONTS|return AUTO?autoC():FONTS|' U.java
-          sed -i 's|setTextColor(fg())|setTextColor(font())|' U.java
-          sed -i 's|v.getTag()==null|true|' U.java
-          sed -i '/int font()/i\public static boolean AUTO=true;' U.java
-          sed -i '/int font()/i\public static int autoC(){' U.java
-          sed -i '/int font()/i\long x=System.currentTimeMillis()/90;' U.java
-          sed -i '/int font()/i\return Color.HSVToColor(new float[]{' U.java
-          sed -i '/int font()/i\x%360,0.72f,0.92f});' U.java
-          sed -i '/int font()/i\}' U.java
-   
+          unzip -oq v4-变色.zip -x '.github/*'
+          cd v3
+          sh gen-keystore.sh
+          gradle assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../算-v4.0.apk
+      - uses: actions/upload-artifact@v4
+        with: {name: 全功能计算器, path: 算-v4.0.apk, if-no-files-found: error}
